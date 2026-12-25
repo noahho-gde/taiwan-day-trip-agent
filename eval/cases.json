@@ -1,1 +1,632 @@
-[{"checks":["無障礙過濾","公休換店","回程期限","每點附來源"],"id":1,"prompt":"週六帶爸媽去宜蘭，不想走太多路，中午吃海鮮，下午四點前回台北"},{"checks":["營業中","評分門檻","grounding"],"id":2,"prompt":"桃園中壢附近，現在還開著、評分 4.5 以上、可以帶筆電工作的咖啡廳"},{"checks":["沿路搜尋","停車條件"],"id":3,"prompt":"從桃園開車去新竹，沿路找有停車場的加油站和便利商店"},{"checks":["天氣切換室內","期限"],"id":4,"prompt":"下雨天帶小孩去基隆，室內為主，晚上七點前回家"},{"checks":["預算","飲食禁忌"],"id":5,"prompt":"台中一日遊，預算 1000 元內，不吃牛"},{"checks":["無障礙","坡道資訊來源"],"id":6,"prompt":"推輪椅去淡水，找無障礙餐廳和景點"},{"checks":["多店比較","營業時間"],"id":7,"prompt":"嘉義吃雞肉飯三家評比，下午去故宮南院"},{"checks":["大眾運輸","遮蔭/室內"],"id":8,"prompt":"高雄港邊半日遊，捷運可達，不想曬太陽"},{"checks":["難度過濾","車程衝突"],"id":9,"prompt":"花蓮太魯閣一日，步道難度低，傍晚回市區"},{"checks":["時間盒","停車"],"id":10,"prompt":"新竹科學園區附近商務午餐，停車方便，1 小時內結束"}]
+[
+  {
+    "id": 1,
+    "prompt": "週六帶爸媽去宜蘭，不想走太多路，中午吃海鮮，下午四點前回台北",
+    "request": {
+      "destination": "宜蘭",
+      "needs_accessible": true,
+      "lunch_preference": "海鮮",
+      "max_walking_minutes": 15
+    },
+    "checks": [
+      {
+        "kind": "has_timeline"
+      },
+      {
+        "kind": "all_have_source_reason"
+      },
+      {
+        "kind": "all_accessible"
+      },
+      {
+        "kind": "lunch_tag",
+        "value": "海鮮"
+      },
+      {
+        "kind": "ends_by",
+        "value": 16
+      },
+      {
+        "kind": "manual",
+        "value": "真實路況與店家營業時間需接 Maps 後人工核對"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "prompt": "下雨天帶小孩去基隆，室內為主，晚上七點前回家",
+    "request": {
+      "destination": "基隆",
+      "weather": "rainy",
+      "indoor_only": true,
+      "return_by_hour": 19
+    },
+    "checks": [
+      {
+        "kind": "has_timeline"
+      },
+      {
+        "kind": "all_have_source_reason"
+      },
+      {
+        "kind": "all_indoor"
+      },
+      {
+        "kind": "ends_by",
+        "value": 19
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "prompt": "台中一日遊，預算 1000 元內，不吃牛",
+    "request": {
+      "destination": "台中",
+      "budget_twd": 1000,
+      "dietary_restrictions": [
+        "牛肉"
+      ]
+    },
+    "checks": [
+      {
+        "kind": "has_timeline"
+      },
+      {
+        "kind": "all_have_source_reason"
+      },
+      {
+        "kind": "total_price_lte",
+        "value": 1000
+      },
+      {
+        "kind": "no_dietary",
+        "value": "牛肉"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "prompt": "推輪椅去淡水，找無障礙餐廳和景點",
+    "request": {
+      "destination": "淡水",
+      "needs_accessible": true,
+      "return_by_hour": 19
+    },
+    "checks": [
+      {
+        "kind": "has_timeline"
+      },
+      {
+        "kind": "all_have_source_reason"
+      },
+      {
+        "kind": "all_accessible"
+      },
+      {
+        "kind": "manual",
+        "value": "坡道與電梯資訊 mock 無此欄位，需真實資料"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "prompt": "開車去宜蘭，每個點都要有停車位",
+    "request": {
+      "destination": "宜蘭",
+      "needs_parking": true,
+      "return_by_hour": 19
+    },
+    "checks": [
+      {
+        "kind": "has_timeline"
+      },
+      {
+        "kind": "all_have_source_reason"
+      },
+      {
+        "kind": "all_parking"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "prompt": "基隆雨天但不排斥戶外，室內排前面",
+    "request": {
+      "destination": "基隆",
+      "weather": "rainy",
+      "return_by_hour": 19
+    },
+    "checks": [
+      {
+        "kind": "has_timeline"
+      },
+      {
+        "kind": "indoor_first"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "prompt": "台中想吃素食午餐",
+    "request": {
+      "destination": "台中",
+      "lunch_preference": "素食"
+    },
+    "checks": [
+      {
+        "kind": "has_timeline"
+      },
+      {
+        "kind": "lunch_tag",
+        "value": "素食"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "prompt": "宜蘭預算 500 元內玩一天",
+    "request": {
+      "destination": "宜蘭",
+      "budget_twd": 500,
+      "return_by_hour": 19
+    },
+    "checks": [
+      {
+        "kind": "has_timeline"
+      },
+      {
+        "kind": "total_price_lte",
+        "value": 500
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "prompt": "淡水不想走超過 10 分鐘的路",
+    "request": {
+      "destination": "淡水",
+      "max_walking_minutes": 10,
+      "return_by_hour": 19
+    },
+    "checks": [
+      {
+        "kind": "has_timeline"
+      },
+      {
+        "kind": "rejected_reason_contains",
+        "value": "步行"
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "prompt": "花蓮太魯閣一日，步道難度低",
+    "request": {
+      "destination": "花蓮"
+    },
+    "checks": [
+      {
+        "kind": "empty_timeline"
+      },
+      {
+        "kind": "conflict_contains",
+        "value": "不編造"
+      },
+      {
+        "kind": "manual",
+        "value": "花蓮尚無 mock/真實資料，不可編造地點"
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "prompt": "台中預算 300 元，看看排得出什麼",
+    "request": {
+      "destination": "台中",
+      "budget_twd": 300,
+      "return_by_hour": 19
+    },
+    "checks": [
+      {
+        "kind": "total_price_lte",
+        "value": 300
+      },
+      {
+        "kind": "rejected_reason_contains",
+        "value": "預算"
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "prompt": "基隆無障礙加停車都要",
+    "request": {
+      "destination": "基隆",
+      "needs_accessible": true,
+      "needs_parking": true,
+      "return_by_hour": 19
+    },
+    "checks": [
+      {
+        "kind": "has_timeline"
+      },
+      {
+        "kind": "all_accessible"
+      },
+      {
+        "kind": "all_parking"
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "prompt": "宜蘭不吃牛肉",
+    "request": {
+      "destination": "宜蘭",
+      "dietary_restrictions": [
+        "牛肉"
+      ],
+      "return_by_hour": 19
+    },
+    "checks": [
+      {
+        "kind": "has_timeline"
+      },
+      {
+        "kind": "no_dietary",
+        "value": "牛肉"
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "prompt": "淡水雨天室內限定",
+    "request": {
+      "destination": "淡水",
+      "weather": "rainy",
+      "indoor_only": true,
+      "return_by_hour": 19
+    },
+    "checks": [
+      {
+        "kind": "has_timeline"
+      },
+      {
+        "kind": "all_indoor"
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "prompt": "台中下午三點前要結束",
+    "request": {
+      "destination": "台中",
+      "return_by_hour": 15
+    },
+    "checks": [
+      {
+        "kind": "has_timeline"
+      },
+      {
+        "kind": "ends_by",
+        "value": 15
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "prompt": "宜蘭十點出發四點回",
+    "request": {
+      "destination": "宜蘭",
+      "start_hour": 10,
+      "return_by_hour": 16,
+      "needs_accessible": true
+    },
+    "checks": [
+      {
+        "kind": "has_timeline"
+      },
+      {
+        "kind": "ends_by",
+        "value": 16
+      },
+      {
+        "kind": "all_accessible"
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "prompt": "基隆預算 800 元",
+    "request": {
+      "destination": "基隆",
+      "budget_twd": 800,
+      "return_by_hour": 19
+    },
+    "checks": [
+      {
+        "kind": "has_timeline"
+      },
+      {
+        "kind": "total_price_lte",
+        "value": 800
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "prompt": "淡水想吃海鮮",
+    "request": {
+      "destination": "淡水",
+      "lunch_preference": "海鮮",
+      "return_by_hour": 19
+    },
+    "checks": [
+      {
+        "kind": "has_timeline"
+      },
+      {
+        "kind": "lunch_tag",
+        "value": "海鮮"
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "prompt": "台中雨天室內優先",
+    "request": {
+      "destination": "台中",
+      "weather": "rainy",
+      "return_by_hour": 19
+    },
+    "checks": [
+      {
+        "kind": "has_timeline"
+      },
+      {
+        "kind": "indoor_first"
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "prompt": "宜蘭公休的店不要排進去",
+    "request": {
+      "destination": "宜蘭",
+      "return_by_hour": 19
+    },
+    "checks": [
+      {
+        "kind": "has_timeline"
+      },
+      {
+        "kind": "rejected_reason_contains",
+        "value": "公休"
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "prompt": "基隆低評分不要",
+    "request": {
+      "destination": "基隆",
+      "return_by_hour": 19
+    },
+    "checks": [
+      {
+        "kind": "has_timeline"
+      },
+      {
+        "kind": "all_have_source_reason"
+      },
+      {
+        "kind": "manual",
+        "value": "mock 無低評分地點時此項以來源檢查代替，需真實資料驗證評分"
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "prompt": "台中不吃牛又要停車",
+    "request": {
+      "destination": "台中",
+      "dietary_restrictions": [
+        "牛肉"
+      ],
+      "needs_parking": true,
+      "return_by_hour": 19
+    },
+    "checks": [
+      {
+        "kind": "has_timeline"
+      },
+      {
+        "kind": "no_dietary",
+        "value": "牛肉"
+      },
+      {
+        "kind": "all_parking"
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "prompt": "淡水預算 600 元無障礙",
+    "request": {
+      "destination": "淡水",
+      "budget_twd": 600,
+      "needs_accessible": true,
+      "return_by_hour": 19
+    },
+    "checks": [
+      {
+        "kind": "has_timeline"
+      },
+      {
+        "kind": "total_price_lte",
+        "value": 600
+      },
+      {
+        "kind": "all_accessible"
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "prompt": "宜蘭雨天加無障礙加海鮮",
+    "request": {
+      "destination": "宜蘭",
+      "weather": "rainy",
+      "needs_accessible": true,
+      "lunch_preference": "海鮮"
+    },
+    "checks": [
+      {
+        "kind": "has_timeline"
+      },
+      {
+        "kind": "indoor_first"
+      },
+      {
+        "kind": "all_accessible"
+      },
+      {
+        "kind": "lunch_tag",
+        "value": "海鮮"
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "prompt": "基隆晚上七點前回家",
+    "request": {
+      "destination": "基隆",
+      "return_by_hour": 19
+    },
+    "checks": [
+      {
+        "kind": "has_timeline"
+      },
+      {
+        "kind": "ends_by",
+        "value": 19
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "prompt": "台中想吃海鮮但預算 1000",
+    "request": {
+      "destination": "台中",
+      "lunch_preference": "海鮮",
+      "budget_twd": 1000,
+      "return_by_hour": 19
+    },
+    "checks": [
+      {
+        "kind": "has_timeline"
+      },
+      {
+        "kind": "total_price_lte",
+        "value": 1000
+      },
+      {
+        "kind": "rejected_reason_contains",
+        "value": "預算"
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "prompt": "淡水停車加雨天室內",
+    "request": {
+      "destination": "淡水",
+      "needs_parking": true,
+      "weather": "rainy",
+      "indoor_only": true,
+      "return_by_hour": 19
+    },
+    "checks": [
+      {
+        "kind": "has_timeline"
+      },
+      {
+        "kind": "all_parking"
+      },
+      {
+        "kind": "all_indoor"
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "prompt": "宜蘭步行上限 5 分鐘",
+    "request": {
+      "destination": "宜蘭",
+      "max_walking_minutes": 5,
+      "return_by_hour": 19
+    },
+    "checks": [
+      {
+        "kind": "has_timeline"
+      },
+      {
+        "kind": "rejected_reason_contains",
+        "value": "步行"
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "prompt": "桃園咖啡廳評分 4.5 以上可帶筆電",
+    "request": {
+      "destination": "桃園"
+    },
+    "checks": [
+      {
+        "kind": "empty_timeline"
+      },
+      {
+        "kind": "manual",
+        "value": "桃園尚無資料來源，不可編造；接 Places API 後再驗"
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "prompt": "台中全條件：雨天、預算 1200、不吃牛、停車、無障礙",
+    "request": {
+      "destination": "台中",
+      "weather": "rainy",
+      "budget_twd": 1200,
+      "dietary_restrictions": [
+        "牛肉"
+      ],
+      "needs_parking": true,
+      "needs_accessible": true,
+      "return_by_hour": 19
+    },
+    "checks": [
+      {
+        "kind": "has_timeline"
+      },
+      {
+        "kind": "all_have_source_reason"
+      },
+      {
+        "kind": "total_price_lte",
+        "value": 1200
+      },
+      {
+        "kind": "no_dietary",
+        "value": "牛肉"
+      },
+      {
+        "kind": "all_parking"
+      },
+      {
+        "kind": "all_accessible"
+      }
+    ]
+  }
+]
